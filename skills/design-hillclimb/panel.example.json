@@ -1,0 +1,4 @@
+[
+  { "name": "claude-judge", "via": "agent", "model": "opus" },
+  { "name": "gemini-judge", "via": "t3", "providerInstanceId": "antigravity", "model": "gemini-4-neon" }
+]
