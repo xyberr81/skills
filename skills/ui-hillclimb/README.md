@@ -1,17 +1,18 @@
 # ui-hillclimb
 
-An agent skill that improves a website's look one change at a time. A panel of model judges, ideally from different providers, looks at frozen screenshots of a page without knowing which version they are looking at. Each change is kept only if the judges prefer it, and reverted otherwise.
+An agent skill that improves a website's UI one change at a time. A blind panel of model judges—ideally across different providers—evaluates frozen screenshots of each version without seeing prior scores or version labels. Changes that win are kept; the rest are reverted.
 
-- Each judge scores the page from 1 to 10 and the median decides, against a target score.
-- On a close call, an A/B tiebreak shows the new version beside the current best as two unlabelled folders, with the order alternating between judges so a judge that favours the first page cancels out. The judges also name what the losing version does better, so the next version can merge the good parts of both.
+## How it works
 
-The screenshots are deterministic: the same build gives the same bytes, with `Math.random` seeded and the clock frozen for the run.
+- **Scored rounds:** each judge scores the page from 1 to 10 against a frozen rubric, and the median decides against your target score.
+- **Close-call A/B tiebreaks:** when a delta lands just below the keep threshold, judges compare the new version and the current best side by side as unlabelled folders (`A` and `B`, with order flipped randomly and alternated across judges to cancel position bias). Judges also note what the losing version did better so split calls can be merged into the next attempt.
+- **Deterministic shots:** `Math.random` is seeded and the clock is frozen for the run, so the same build produces byte-identical screenshots.
 
 ## Install
 
-Needs Node 22 or later and a system Chrome or Chromium (set `UI_HC_CHROME` if it isn't found).
+Requires Node 22+ and a system Chrome or Chromium (set `UI_HC_CHROME` if auto-detection misses it).
 
-Link or copy `skills/ui-hillclimb` into your agent host's skills directory (for example `~/.claude/skills/ui-hillclimb`), then set up Playwright and your panel:
+Link or copy `skills/ui-hillclimb` into your agent's skills directory (e.g. `~/.claude/skills/ui-hillclimb`), then install Playwright and create your judge panel:
 
 ```sh
 ./scripts/setup.sh
@@ -19,14 +20,14 @@ mkdir -p ~/.cache/ui-hillclimb
 cp ./panel.example.json ~/.cache/ui-hillclimb/panel.json
 ```
 
-Then edit `panel.json` to name your judges: `via: agent` runs a judge as a subagent on the given model; any other `via` is a route your agent host offers to another provider's models.
+Edit `~/.cache/ui-hillclimb/panel.json` to pick your judges (`via: agent` uses your host's subagent tool; any other `via` routes through your host's cross-provider delegation).
 
 ## Use
 
-Each site needs a profile in its repo at `.claude/ui-hillclimb/`, described in [`reference/profile.md`](reference/profile.md). Then:
+Add a site profile at `.claude/ui-hillclimb/` in your site's repo (see [`reference/profile.md`](reference/profile.md)), then run:
 
 ```
 /ui-hillclimb /,/blog/ 8.0
 ```
 
-Run state, screenshots and the decision log live in `~/.cache/ui-hillclimb/`, never in the site's repo.
+Run state, screenshots, and the decision log stay in `~/.cache/ui-hillclimb/`, outside your repo.

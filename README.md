@@ -1,28 +1,25 @@
 # skills
 
-Various agent skills, written by me. Each one lives in its own folder under `skills/` with its own README, tests and dependencies.
+A collection of standalone agent skills. Each skill lives in its own folder under `skills/` with its own README, tests, and dependencies.
 
-| Skill | What it does |
-| --- | --- |
-| [uml-sequence](skills/uml-sequence) | Black-and-white UML sequence diagrams as PNG, SVG or HTML |
-| [data-model](skills/data-model) | Database schema diagrams: tables with column types and PK/FK keys, joined by crow's-foot relations |
-| [ui-hillclimb](skills/ui-hillclimb) | Improves a website's look one change at a time, kept or reverted by a blind panel of model judges |
+## Skills
 
-The two diagram skills take a `.puml` file in a small PlantUML subset and render it with a bundled Node renderer. They need Node 22.18 or later and no system libraries.
+| Skill | Description | Requirements |
+| --- | --- | --- |
+| [uml-sequence](skills/uml-sequence) | Draws black-and-white UML sequence diagrams (PNG, SVG, or HTML) from a small PlantUML subset | Node 22.18+ |
+| [data-model](skills/data-model) | Draws physical database schema diagrams with column types, keys, and crow's-foot relations | Node 22.18+ |
+| [ui-hillclimb](skills/ui-hillclimb) | Iteratively improves a website's UI one change at a time, judged blind by a panel of models | Node 22+, Chrome/Chromium |
 
 ## Install
 
-Clone once, then link each skill you want into your agent host's skills directory (for example `~/.claude/skills/`):
+Clone the repo and symlink whichever skills you want into your agent's skills directory (for example `~/.claude/skills/`):
 
 ```sh
 git clone https://github.com/xyberr81/skills ~/skills
-for s in uml-sequence data-model; do
-  ln -s ~/skills/skills/$s ~/.claude/skills/$s
-  (cd ~/.claude/skills/$s && npm install)
-done
 ```
 
-ui-hillclimb installs differently; see [its README](skills/ui-hillclimb/README.md).
+- **Diagram skills** (`uml-sequence`, `data-model`): symlink into your skills directory and run `npm install` inside each skill folder.
+- **`ui-hillclimb`**: symlink into your skills directory, run `./scripts/setup.sh`, and configure your judge panel — see [skills/ui-hillclimb/README.md](skills/ui-hillclimb/README.md).
 
 ## License
 
