@@ -10,15 +10,15 @@ The renderer owns the style and layout. Each table is a grid of type, name, key 
 
 Needs Node 22.18 or later. No system libraries are required; PNGs are rasterized by `@resvg/resvg-js`.
 
+Link `skills/data-model` into your agent host's skills directory (for example `~/.claude/skills/data-model`) and install dependencies:
+
 ```sh
 git clone https://github.com/xyberr81/skills ~/skills
 ln -s ~/skills/skills/data-model ~/.claude/skills/data-model
 cd ~/.claude/skills/data-model && npm install
 ```
 
-The skill's steps call the renderer at `~/.claude/skills/data-model/`, so keep that path.
-
-Then ask Claude Code to draw a data model or database schema. [SKILL.md](SKILL.md) holds the steps the agent follows and the supported syntax.
+Then ask your agent to draw a data model or database schema. [SKILL.md](SKILL.md) holds the steps the agent follows and the supported syntax.
 
 Step 2 of the skill calls a `humanizer` skill to clean up label wording. Without it, the agent skips that step.
 

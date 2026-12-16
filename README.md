@@ -1,6 +1,6 @@
 # skills
 
-Various agent skills for Claude Code, written by me. Each one lives in its own folder under `skills/` with its own README, tests and dependencies.
+Various agent skills, written by me. Each one lives in its own folder under `skills/` with its own README, tests and dependencies.
 
 | Skill | What it does |
 | --- | --- |
@@ -12,7 +12,7 @@ The two diagram skills take a `.puml` file in a small PlantUML subset and render
 
 ## Install
 
-Clone once, then link each skill you want into `~/.claude/skills/`:
+Clone once, then link each skill you want into your agent host's skills directory (for example `~/.claude/skills/`):
 
 ```sh
 git clone https://github.com/xyberr81/skills ~/skills
@@ -23,8 +23,6 @@ done
 ```
 
 ui-hillclimb installs differently; see [its README](skills/ui-hillclimb/README.md).
-
-Each skill's steps call its renderer at `~/.claude/skills/<name>/`, so keep that path.
 
 ## License
 

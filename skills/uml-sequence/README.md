@@ -10,15 +10,15 @@ The renderer owns the style: dashed lifelines, labels on a white backing, and co
 
 Needs Node 22.18 or later. No system libraries are required; PNGs are rasterized by `@resvg/resvg-js`.
 
+Link `skills/uml-sequence` into your agent host's skills directory (for example `~/.claude/skills/uml-sequence`) and install dependencies:
+
 ```sh
 git clone https://github.com/xyberr81/skills ~/skills
 ln -s ~/skills/skills/uml-sequence ~/.claude/skills/uml-sequence
 cd ~/.claude/skills/uml-sequence && npm install
 ```
 
-The skill's steps call the renderer at `~/.claude/skills/uml-sequence/`, so keep that path.
-
-Then ask Claude Code to draw a sequence diagram. [SKILL.md](SKILL.md) holds the steps the agent follows and the supported syntax.
+Then ask your agent to draw a sequence diagram. [SKILL.md](SKILL.md) holds the steps the agent follows and the supported syntax.
 
 Step 2 of the skill calls a `humanizer` skill to clean up label wording. Without it, the agent skips that step.
 
