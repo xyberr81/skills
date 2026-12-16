@@ -1,6 +1,6 @@
 # Writing a site profile
 
-A profile is the site-specific half of a hillclimb. It lives in the site's repo at `.claude/design-hillclimb/` and is committed, so the owner's decisions travel with the site. `hc.mjs init` reads it and freezes the result into the run. Editing the profile later doesn't change a running climb; the next run picks up the edits.
+A profile is the site-specific half of a hillclimb. It lives in the site's repo at `.claude/ui-hillclimb/` and is committed, so the owner's decisions travel with the site. `hc.mjs init` reads it and freezes the result into the run. Editing the profile later doesn't change a running climb; the next run picks up the edits.
 
 ## `profile.json`
 

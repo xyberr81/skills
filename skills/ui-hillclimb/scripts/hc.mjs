@@ -81,7 +81,7 @@ function shootArgs(o, dir, route) {
   const open = run.open?.[route];
   return {
     args: [...(o.dist ? ['--dist', resolve(o.dist)] : ['--url', o.url]), ...(open ? ['--open', JSON.stringify(open)] : [])],
-    env: { ...process.env, ...(run.now ? { DESIGN_HC_NOW: run.now } : {}) },
+    env: { ...process.env, ...(run.now ? { UI_HC_NOW: run.now } : {}) },
   };
 }
 

@@ -6,12 +6,12 @@ import { extname, join } from 'node:path';
 import { homedir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 
-export const HC_HOME = process.env.DESIGN_HC_HOME || join(homedir(), '.cache/design-hillclimb');
-// The system Chrome or Chromium: DESIGN_HC_CHROME, else the first usual install path that exists.
+export const HC_HOME = process.env.UI_HC_HOME || join(homedir(), '.cache/ui-hillclimb');
+// The system Chrome or Chromium: UI_HC_CHROME, else the first usual install path that exists.
 const CHROME_PATHS = ['/usr/bin/google-chrome-stable', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium',
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'];
-export const CHROME = process.env.DESIGN_HC_CHROME || CHROME_PATHS.find((p) => existsSync(p));
+export const CHROME = process.env.UI_HC_CHROME || CHROME_PATHS.find((p) => existsSync(p));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain', '.webmanifest': 'application/manifest+json' };
 const SEED = `(() => { let a = 1; Math.random = () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();`;
 const STATIC_ORIGIN = 'http://site.test';
@@ -39,26 +39,26 @@ export function parseArgs(argv) {
 export async function launch() {
   const pw = join(HC_HOME, 'tools/node_modules/playwright-core/index.mjs');
   if (!existsSync(pw)) throw new Error(`playwright-core missing; run scripts/setup.sh (looked in ${pw})`);
-  if (!CHROME) throw new Error(`no Chrome or Chromium found; set DESIGN_HC_CHROME (looked in ${CHROME_PATHS.join(', ')})`);
+  if (!CHROME) throw new Error(`no Chrome or Chromium found; set UI_HC_CHROME (looked in ${CHROME_PATHS.join(', ')})`);
   const { chromium } = await import(pathToFileURL(pw).href);
-  const lang = process.env.DESIGN_HC_LOCALE ? [`--lang=${process.env.DESIGN_HC_LOCALE}`] : [];
-  return chromium.launch({ executablePath: CHROME, args: ['--headless=new', ...lang], env: { ...process.env, ...(lang.length ? { LANGUAGE: process.env.DESIGN_HC_LOCALE.replace('-', '_') } : {}) } });
+  const lang = process.env.UI_HC_LOCALE ? [`--lang=${process.env.UI_HC_LOCALE}`] : [];
+  return chromium.launch({ executablePath: CHROME, args: ['--headless=new', ...lang], env: { ...process.env, ...(lang.length ? { LANGUAGE: process.env.UI_HC_LOCALE.replace('-', '_') } : {}) } });
 }
 
 // Opens `route` and waits until fonts and every image have landed: lazy images relayout the page
 // when they arrive, and each relayout draws from the seeded sequence, so load them all up front.
 export async function openPage(browser, site, route, ctxOpts, motion, onError) {
-  // DESIGN_HC_STORAGE: a Playwright storage-state file, for pages behind a sign-in. It reaches
+  // UI_HC_STORAGE: a Playwright storage-state file, for pages behind a sign-in. It reaches
   // shoot, check and measure alike, because hc.mjs passes its environment through.
-  const storageState = process.env.DESIGN_HC_STORAGE || undefined;
-  // DESIGN_HC_LOCALE (e.g. vi-VN): the browser's locale, which native date and number inputs follow.
-  const locale = process.env.DESIGN_HC_LOCALE || undefined;
+  const storageState = process.env.UI_HC_STORAGE || undefined;
+  // UI_HC_LOCALE (e.g. vi-VN): the browser's locale, which native date and number inputs follow.
+  const locale = process.env.UI_HC_LOCALE || undefined;
   const ctx = await browser.newContext({ ...ctxOpts, reducedMotion: motion, storageState, locale });
   await ctx.addInitScript(SEED);
-  // DESIGN_HC_NOW (an ISO time; hc.mjs passes the run's start): the still shots see that moment as
+  // UI_HC_NOW (an ISO time; hc.mjs passes the run's start): the still shots see that moment as
   // "now", so a page that prints today's date or week shoots the same on every day of the run.
   // Timers keep running; the live pass keeps the real clock.
-  if (process.env.DESIGN_HC_NOW && motion === 'reduce') await ctx.clock.setFixedTime(new Date(process.env.DESIGN_HC_NOW));
+  if (process.env.UI_HC_NOW && motion === 'reduce') await ctx.clock.setFixedTime(new Date(process.env.UI_HC_NOW));
   let origin = site.url?.replace(/\/$/, '');
   if (site.dist) {
     origin = STATIC_ORIGIN;

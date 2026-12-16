@@ -19,7 +19,7 @@ function setup(panel) {
   }));
   writeFileSync(join(profile, 'context.txt'), 'Prices are $5 and $& stays literal.');
   writeFileSync(join(home, 'panel.json'), JSON.stringify(panel));
-  const hc = (...args) => execFileSync('node', [HC, ...args], { env: { ...process.env, DESIGN_HC_HOME: home }, encoding: 'utf8', stdio: 'pipe' });
+  const hc = (...args) => execFileSync('node', [HC, ...args], { env: { ...process.env, UI_HC_HOME: home }, encoding: 'utf8', stdio: 'pipe' });
   const shots = (v, tag) => {
     const d = join(home, 'runs/demo/r/shots/home', v);
     mkdirSync(d, { recursive: true });

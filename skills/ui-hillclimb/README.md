@@ -1,4 +1,4 @@
-# design-hillclimb
+# ui-hillclimb
 
 An agent skill that improves a website's look one change at a time. A panel of model judges, ideally from different providers, looks at frozen screenshots of a page without knowing which version they are looking at. Each change is kept only if the judges prefer it, and reverted otherwise.
 
@@ -9,24 +9,24 @@ The screenshots are deterministic: the same build gives the same bytes, with `Ma
 
 ## Install
 
-Needs Node 22 or later and a system Chrome or Chromium (set `DESIGN_HC_CHROME` if it isn't found).
+Needs Node 22 or later and a system Chrome or Chromium (set `UI_HC_CHROME` if it isn't found).
 
-Link or copy `skills/design-hillclimb` into your agent host's skills directory (for example `~/.claude/skills/design-hillclimb`), then set up Playwright and your panel:
+Link or copy `skills/ui-hillclimb` into your agent host's skills directory (for example `~/.claude/skills/ui-hillclimb`), then set up Playwright and your panel:
 
 ```sh
 ./scripts/setup.sh
-mkdir -p ~/.cache/design-hillclimb
-cp ./panel.example.json ~/.cache/design-hillclimb/panel.json
+mkdir -p ~/.cache/ui-hillclimb
+cp ./panel.example.json ~/.cache/ui-hillclimb/panel.json
 ```
 
 Then edit `panel.json` to name your judges: `via: agent` runs a judge as a subagent on the given model; any other `via` is a route your agent host offers to another provider's models.
 
 ## Use
 
-Each site needs a profile in its repo at `.claude/design-hillclimb/`, described in [`reference/profile.md`](reference/profile.md). Then:
+Each site needs a profile in its repo at `.claude/ui-hillclimb/`, described in [`reference/profile.md`](reference/profile.md). Then:
 
 ```
-/design-hillclimb /,/blog/ 8.0
+/ui-hillclimb /,/blog/ 8.0
 ```
 
-Run state, screenshots and the decision log live in `~/.cache/design-hillclimb/`, never in the site's repo.
+Run state, screenshots and the decision log live in `~/.cache/ui-hillclimb/`, never in the site's repo.

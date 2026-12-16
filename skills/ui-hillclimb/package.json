@@ -1,5 +1,5 @@
 {
-  "name": "design-hillclimb",
+  "name": "ui-hillclimb",
   "version": "1.0.0",
   "description": "Hillclimb a website's visual design against a blind panel of model judges, with scored rounds and A/B tiebreaks on close calls.",
   "license": "MIT",
