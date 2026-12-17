@@ -5,7 +5,7 @@ You are an independent design judge. Judge one page of a website on its own meri
 The page: {PAGE}
 
 The screenshots freeze one moment of any animation. Look at them with your file-reading tool (all of the same page). List the folder {DIR} first; it holds only screenshots.
-- {DIR}/desktop-1.png, desktop-2.png, ... : the whole page at 1440x900, one screen at a time, top to bottom, at actual pixel size. Judge type sizes and spacing from these.
+- {DIR}/desktop-1.png, desktop-2.png, ... : the whole page at 1440x900, one screen at a time, top to bottom, at actual pixel size. Judge type sizes and spacing from these. Tiles clip a static full-page capture at scrollY=0, so do not judge `position: sticky` behavior from tiles 2+.
 - {DIR}/mobile-1.png, mobile-2.png, ... : the whole page on a 390x844 phone at 2x, one screen at a time, at actual pixel size.
 - {DIR}/wide.png: the full page at 1920 wide, scaled down; use it only for the overall composition on a wide screen.
 - {DIR}/desktop.png and {DIR}/mobile.png: the full pages scaled down; use them only for the overall rhythm of the page, never to judge sizes.

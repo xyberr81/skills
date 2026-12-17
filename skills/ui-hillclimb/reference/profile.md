@@ -49,7 +49,7 @@ The judges for this site's runs, when they differ from the user's default panel;
 
 It is pasted into every rubric. Write two paragraphs:
 
-1. Who the site is for and what its visitors need, then the owner's design direction in concrete terms (colours, art, type, spacing, what sits on what).
+1. Who the site is for and what its visitors need, then the owner's design direction in concrete terms (colours, art, type, spacing, what sits on what). Verify palette tokens and loaded font families against the actual CSS and document `<head>` before `hc.mjs init` — judges score strictly against `context.txt` and will dock mismatches that aren't in the stylesheet.
 2. **Fixed owner choices, not to be judged as such**: every decision the owner has made that a judge might otherwise mark down. Examples: a typeface, a signature mark, a missing tagline, an image treatment, section order and sides, the wide-screen frame. Judges then score how well each one is executed, not whether it was chosen. Add to this list whenever the owner settles something in conversation. That edit starts a new run.
 
 ## `builder.md`
