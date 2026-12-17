@@ -24,10 +24,10 @@ Edit `~/.cache/ui-hillclimb/panel.json` to pick your judges (`via: agent` uses y
 
 ## Use
 
-Add a site profile at `.claude/ui-hillclimb/` in your site's repo (see [`reference/profile.md`](reference/profile.md)), then run:
+Run it in your site's repo with the routes and target score you want:
 
 ```
 /ui-hillclimb /,/blog/ 8.0
 ```
 
-Run state, screenshots, and the decision log stay in `~/.cache/ui-hillclimb/`, outside your repo.
+On the first run, the agent creates a site profile at `.ui-hillclimb/` in your repo (routes, build/gate commands, design constraints, and builder brief — see [`reference/profile.md`](reference/profile.md)). Run state, screenshots, and the decision log stay in `~/.cache/ui-hillclimb/`, outside your repo.
